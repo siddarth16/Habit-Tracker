@@ -69,7 +69,6 @@ export default function DailyCheckIn({ userId, date, initialLog, profile, readOn
   const sleepMins = calculateSleepMinutes(log.sleep_start, log.sleep_end);
   const waterGoal = profile.water_goal_ml ?? 2500;
   const calorieTarget = profile.target_daily_calories ?? 2000;
-  const proteinTarget = profile.target_daily_protein ?? 120;
 
   function set<K extends keyof LogFields>(key: K, value: LogFields[K]) {
     setLog((prev) => ({ ...prev, [key]: value }));

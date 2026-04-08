@@ -7,9 +7,8 @@ export const dynamic = "force-dynamic";
 export default async function ProfilePage({
   searchParams,
 }: {
-  searchParams: Promise<{ setup?: string }>;
+  searchParams: { setup?: string };
 }) {
-  const params = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/auth/signin");
@@ -24,7 +23,7 @@ export default async function ProfilePage({
     <ProfileForm
       userId={user.id}
       initialProfile={profile}
-      isSetup={params.setup === "true"}
+      isSetup={searchParams.setup === "true"}
       userEmail={user.email ?? ""}
     />
   );

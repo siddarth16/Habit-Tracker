@@ -7,14 +7,13 @@ export const dynamic = "force-dynamic";
 export default async function HistoryPage({
   searchParams,
 }: {
-  searchParams: Promise<{ date?: string }>;
+  searchParams: { date?: string };
 }) {
-  const params = await searchParams;
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/auth/signin");
 
-  const selectedDate = params.date ?? new Date().toISOString().split("T")[0];
+  const selectedDate = searchParams.date ?? new Date().toISOString().split("T")[0];
 
   const [{ data: profile }, { data: log }, { data: allLogs }] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", user.id).single(),

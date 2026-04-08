@@ -8,7 +8,7 @@ import {
 } from "recharts";
 import { format, parseISO, subDays } from "date-fns";
 import type { DailyLog, Profile } from "@/types";
-import { calculateStreak, calculateCalorieStats, formatSleepDuration, getScoreColor } from "@/lib/calculations";
+import { calculateStreak, calculateCalorieStats, formatSleepDuration } from "@/lib/calculations";
 import { cn, formatNumber } from "@/lib/utils";
 import StatCard from "@/components/ui/StatCard";
 
@@ -294,7 +294,7 @@ function CustomTooltip({ active, payload, label, unit }: {
 
 // ─── Weekly breakdown ─────────────────────────────────────────────────────────
 
-function WeeklyBreakdown({ logs, profile }: { logs: DailyLog[]; profile: Profile | null }) {
+function WeeklyBreakdown({ logs }: { logs: DailyLog[]; profile: Profile | null }) {
   // Group last 4 weeks
   const weeks: { label: string; logs: DailyLog[]; avg: number }[] = [];
   for (let w = 0; w < 4; w++) {
